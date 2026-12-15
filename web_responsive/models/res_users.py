@@ -13,7 +13,7 @@ class ResUsers(models.Model):
             ("fuse", "Fuse"),
             ("command_palette", "Command Palette"),
         ],
-        default="canonical",
+        default="command_palette",
         required=True,
     )
     apps_menu_theme = fields.Selection(
@@ -30,6 +30,7 @@ class ResUsers(models.Model):
         compute="_compute_redirect_home",
         store=True,
         readonly=False,
+        default=True
     )
 
     @api.depends("action_id")
